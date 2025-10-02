@@ -6,6 +6,33 @@ require_relative "validators/create_pix_charge_validator"
 require "bigdecimal"
 
 module Kobana
+  ##
+  # Client oficial para integração com a API da Kobana.
+  #
+  # Essa classe herda de {Kobana::Base} e expõe métodos de alto nível
+  # para interagir com os endpoints da API, encapsulando:
+  #
+  # - Autenticação via API key.
+  # - Montagem e envio de requisições.
+  # - Validação de payloads antes do envio (via validators).
+  # - Parsing das respostas JSON em Hash simbolizado.
+  #
+  # === Exemplo de uso
+  #
+  #   client = Kobana::Client.new(api_key: "SUA_API_KEY")
+  #
+  #   response = client.create_pix_charge(
+  #     amount: 199.88,
+  #     pix_account_uid: "abc123",
+  #     expire_at: "2025-10-10T15:30:00Z",
+  #     options: {
+  #       description: "Pagamento de teste",
+  #       payer_cpf: "12345678900"
+  #     }
+  #   )
+  #
+  #   # => { id: "...", amount: 199.88, status: "pending", ... }
+  #
   class Client < Base
     BASE_URL = "https://api-sandbox.kobana.com.br/v2"
 
@@ -13,6 +40,19 @@ module Kobana
       super(api_key:, base_url: BASE_URL)
     end
 
+    ##
+    # Cria uma cobrança Pix.
+    #
+    # Este método valida os parâmetros localmente antes de enviar
+    # a requisição ao endpoint `/charge/pix`.
+    #
+    # @param amount [Numeric] Valor da cobrança.
+    # @param pix_account_uid [String] UID da conta Pix cadastrada na Kobana.
+    # @param expire_at [String] Data/hora de expiração da cobrança.
+    # @param options [Hash] Campos opcionais (ex: :description, :payer_cpf, etc.).
+    #
+    # @return [Hash] Resposta parseada da API.
+    # @raise [ArgumentError] Se os parâmetros não forem válidos.
     def create_pix_charge(amount:, pix_account_uid:, expire_at:, options: {})
       params = { amount:, pix_account_uid:, expire_at: }.merge(options)
 

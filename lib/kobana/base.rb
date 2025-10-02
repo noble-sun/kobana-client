@@ -4,12 +4,48 @@ require "net/http"
 require "json"
 
 module Kobana
+  ##
+  # Classe base para comunicação com a API da Kobana.
+  #
+  # Essa classe encapsula a lógica de:
+  # - Construção de requisições HTTP (GET, POST, PUT, DELETE).
+  # - Configuração de headers padrão (JSON + autenticação via Bearer token).
+  # - Serialização do body (JSON).
+  # - Parsing da resposta em Hash com símbolos.
+  #
+  # Outras classes (ex: {Kobana::Client}) devem herdar desta para
+  # realizar chamadas específicas a endpoints da API.
+  #
+  # === Exemplo de uso
+  #
+  #   client = Kobana::Base.new(api_key: "API_KEY", base_url: "https://api.kobana.com.br/v2")
+  #   response = client.request(
+  #     method: :post,
+  #     path: "/charge/pix",
+  #     body: { amount: 1000, pix_account_uid: "abc123", expire_at: "2025-10-10T15:30:00Z" }
+  #   )
+  #
+  #   # response => { amount: 1000, pix_account_uid: "abc123", expire_at: "...", ... }
+  #
   class Base
+    ##
+    # @param api_key [String] Token de autenticação (Bearer) da API.
+    # @param base_url [String] URL base da API (ex: https://api-sandbox.kobana.com.br/v2).
     def initialize(api_key:, base_url:)
       @api_key  = api_key
       @base_url = base_url
     end
 
+    ##
+    # Executa uma requisição HTTP.
+    #
+    # @param method [Symbol, String] Método HTTP (:get, :post, :put, :delete).
+    # @param path [String] Caminho do endpoint (ex: "/charge/pix").
+    # @param body [Hash, nil] Payload da requisição (serializado para JSON).
+    # @param params [Hash] Parâmetros de query string.
+    #
+    # @return [Hash] Resposta já parseada em Hash (com símbolos).
+    # @raise [ArgumentError] Se o método HTTP não for suportado.
     def request(method:, path:, body: nil, params: {})
       uri = URI("#{@base_url}#{path}")
       uri.query = URI.encode_www_form(params) if params.any?
@@ -18,19 +54,29 @@ module Kobana
       http.use_ssl = true
 
       request = build_request(method:, uri:, body:)
-
       response = http.request(request)
       parse_response(response)
     end
 
     private
 
+    ##
+    # Faz o parsing da resposta HTTP em JSON.
+    #
+    # @param response [Net::HTTPResponse]
+    # @return [Hash] Resposta parseada em Hash (simbolizado).
+    # @return [Hash] Estrutura de erro se a resposta não for JSON válido.
     def parse_response(response)
       JSON.parse(response.body, symbolize_names: true)
     rescue JSON::ParserError
       { error: "Invalid JSON response", status: response.code, body: response.body }
     end
 
+    ##
+    # Mapeia um método HTTP para sua classe correspondente em Net::HTTP.
+    #
+    # @param method [Symbol, String]
+    # @return [Class<Net::HTTPRequest>]
     def request_method(method:)
       case method.to_s.downcase
       when "get"    then Net::HTTP::Get
@@ -42,6 +88,14 @@ module Kobana
       end
     end
 
+    ##
+    # Constrói uma requisição HTTP com headers e body.
+    #
+    # @param method [Symbol, String] Método HTTP.
+    # @param uri [URI] URI completa do endpoint.
+    # @param body [Hash, nil] Payload a ser serializado em JSON.
+    #
+    # @return [Net::HTTPRequest]
     def build_request(method:, uri:, body:)
       request_klass = request_method(method:)
       request = request_klass.new(uri)
