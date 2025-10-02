@@ -1,15 +1,14 @@
 # frozen_string_literal: true
 
-require_relative "lib/kobana/client/version"
+require_relative "lib/kobana/version"
 
 Gem::Specification.new do |spec|
   spec.name = "kobana-client"
-  spec.version = Kobana::Client::VERSION
+  spec.version = Kobana::VERSION
   spec.authors = ["noble-sun"]
   spec.email = ["matsubayashi.helio+github@gmail.com"]
 
-  spec.summary = "TODO: Write a short summary, because RubyGems requires one."
-  spec.description = "TODO: Write a longer description or delete this line."
+  spec.summary = "Client for integration with Kobana API"
   spec.homepage = "TODO: Put your gem's website or public repo URL here."
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.1.0"
