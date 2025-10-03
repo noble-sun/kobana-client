@@ -19,7 +19,7 @@ module Kobana
   #
   # === Exemplo de uso
   #
-  #   client = Kobana::Client.new(api_key: "SUA_API_KEY")
+  #   client = Kobana::Client.new(api_key: "SUA_API_KEY", base_url: "http://localhost:3000")
   #
   #   response = client.create_pix_charge(
   #     amount: 199.88,
@@ -31,13 +31,19 @@ module Kobana
   #     }
   #   )
   #
-  #   # => { id: "...", amount: 199.88, status: "pending", ... }
+  # === Exemplo de uso 2
+  #
+  #   client = Kobana::Client.new(api_key: "SUA_API_KEY", base_url: "http://localhost:3000")
+  #
+  #   response = client.create_pix_charge(
+  #     amount: 111,
+  #     pix_account_uid: "abc123",
+  #     expire_at: "31-12-2000"
+  #   )
   #
   class Client < Base
-    BASE_URL = "https://api-sandbox.kobana.com.br/v2"
-
-    def initialize(api_key:)
-      super(api_key:, base_url: BASE_URL)
+    def initialize(api_key:, base_url:)
+      super(api_key:, base_url:)
     end
 
     ##
