@@ -124,7 +124,7 @@ module Kobana
       def validate_format(field, rules, value)
         return unless value && rules[:format]
 
-        invalid_format = value !~ rules[:format]
+        invalid_format = value.to_s !~ rules[:format]
         raise ArgumentError, "Field #{field} has invalid format" if invalid_format
       end
 

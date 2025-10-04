@@ -21,7 +21,7 @@ module Kobana
     # === Exemplo de uso
     #
     #   params = {
-    #     amount: BigDecimal("199.88"),
+    #     amount: 199.88,
     #     pix_account_uid: "abc123",
     #     expire_at: "2025-10-10T15:30:00Z"
     #   }
