@@ -39,8 +39,8 @@ RSpec.describe Kobana::Client do
         client = described_class.new(api_key:, base_url:)
         amount = 199.88
         pix_account_uid = "abc123"
-        expire_at = "2099-12-31T23:59:59Z"
-
+        # expire_at = DateTime.now + 1
+        expire_at = DateTime.now + 1
         response_body = JSON.parse(
           File.read("spec/support/responses/create_pix_charge/201_created.json")
         ).to_json
@@ -75,7 +75,7 @@ RSpec.describe Kobana::Client do
         client = described_class.new(api_key:, base_url:)
         amount = 100
         pix_account_uid = "abc123"
-        expire_at = "2099-12-31T23:59:59Z"
+        expire_at = DateTime.now + 1
         message = "Pay me pls"
         options = { message: }
 
@@ -88,7 +88,7 @@ RSpec.describe Kobana::Client do
           .with(body: hash_including(
             amount:,
             pix_account_uid:,
-            expire_at:,
+            expire_at: expire_at.to_s,
             message:
           ))
       end
@@ -100,7 +100,7 @@ RSpec.describe Kobana::Client do
           api_key = "test_api_key_123"
           client = described_class.new(api_key:)
           pix_account_uid = "abc123"
-          expire_at = "2099-12-31T23:59:59Z"
+          expire_at = DateTime.now + 1
 
           expect { client.create_pix_charge(pix_account_uid:, expire_at:) }
             .to raise_error(ArgumentError, "missing keyword: :amount")
@@ -110,7 +110,7 @@ RSpec.describe Kobana::Client do
           api_key = "test_api_key_123"
           client = described_class.new(api_key:)
           amount = 199.88
-          expire_at = "2099-12-31T23:59:59Z"
+          expire_at = DateTime.now + 1
 
           expect { client.create_pix_charge(amount:, expire_at:) }
             .to raise_error(ArgumentError, "missing keyword: :pix_account_uid")
@@ -133,7 +133,7 @@ RSpec.describe Kobana::Client do
           client = described_class.new(api_key:)
           amount = "199.88"
           pix_account_uid = "abc123"
-          expire_at = "2099-12-31T23:59:59Z"
+          expire_at = DateTime.now + 1
 
           expect { client.create_pix_charge(amount:, pix_account_uid:, expire_at:) }
             .to raise_error(ArgumentError, "Field amount must be a Numeric, got String")
@@ -144,7 +144,7 @@ RSpec.describe Kobana::Client do
           client = described_class.new(api_key:)
           amount = 199.88
           pix_account_uid = 12_345
-          expire_at = "2099-12-31T23:59:59Z"
+          expire_at = DateTime.now + 1
 
           expect { client.create_pix_charge(amount:, pix_account_uid:, expire_at:) }
             .to raise_error(ArgumentError, "Field pix_account_uid must be a String, got Integer")
@@ -158,7 +158,7 @@ RSpec.describe Kobana::Client do
           expire_at = Time.now.to_i
 
           expect { client.create_pix_charge(amount:, pix_account_uid:, expire_at:) }
-            .to raise_error(ArgumentError, "Field expire_at must be a String, got Integer")
+            .to raise_error(ArgumentError, "Field expire_at must be a DateTime, got Integer")
         end
       end
     end
@@ -171,7 +171,7 @@ RSpec.describe Kobana::Client do
           client = described_class.new(api_key:, base_url:)
           amount = 199.88
           pix_account_uid = "abc123"
-          expire_at = "2099-12-31T23:59:59Z"
+          expire_at = DateTime.now + 1
 
           response_body = JSON.parse(
             File.read("spec/support/responses/create_pix_charge/422_unprocessable_content.json")
@@ -194,7 +194,7 @@ RSpec.describe Kobana::Client do
           client = described_class.new(api_key:, base_url:)
           amount = 199.88
           pix_account_uid = "abc123"
-          expire_at = "2099-12-31T23:59:59Z"
+          expire_at = DateTime.now + 1
 
           response_body = JSON.parse(
             File.read("spec/support/responses/create_pix_charge/401_unauthorized.json")

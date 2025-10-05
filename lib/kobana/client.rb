@@ -36,7 +36,7 @@ module Kobana
   #   response = client.create_pix_charge(
   #     amount: 111,
   #     pix_account_uid: "abc123",
-  #     expire_at: "31-12-2000"
+  #     expire_at: DateTime.now + 1
   #   )
   #
   class Client < Base

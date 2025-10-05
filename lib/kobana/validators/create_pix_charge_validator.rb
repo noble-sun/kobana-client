@@ -41,7 +41,7 @@ module Kobana
         {
           amount: required_field(type: Numeric),
           pix_account_uid: required_field(type: String),
-          expire_at: required_field(type: String)
+          expire_at: required_field(type: DateTime)
         }
       end
     end
