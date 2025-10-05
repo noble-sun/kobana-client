@@ -5,7 +5,6 @@ source "https://rubygems.org"
 # Specify your gem's dependencies in kobana-client.gemspec
 gemspec
 
-gem "bigdecimal"
 gem "irb"
 
 group :development, :test do

@@ -1,0 +1,97 @@
+{
+  "status": 201,
+  "data": {
+    "id": 42,
+    "uid": "0198a687-40c1-7bc7-bcfe-c8afbfdfda14",
+    "txid": null,
+    "status": "opened",
+    "registration_status": "pending",
+    "pix_account_id": 116,
+    "pix_account_uid": "abc123",
+    "kind": "instant",
+    "created_at": "2025-08-14T05:02:18+02:00",
+    "updated_at": "2025-08-14T05:02:18+02:00",
+    "expire_at": "2099-12-31T23:59:59Z+02:00",
+    "canceled_at": null,
+    "registered_at": null,
+    "amount": 199.88,
+    "additional_info": null,
+    "command_ids": [],
+    "message": null,
+    "message_payer": null,
+    "qrcode": {
+      "emv": null,
+      "png": null
+    },
+    "payer": {
+      "document_number": "059.851.022-20",
+      "name": "John Doe",
+      "emails": [
+        {
+          "address": "margret@example.com"
+        }
+      ]
+    },
+    "url": "http://dev.kdoc.to:5001/1/eBUBjTacTFyD",
+    "formats": {
+      "default": {
+        "html": "http://dev.kdoc.to:5001/1/eBUBjTacTFyD",
+        "png": "http://dev.kdoc.to:5001/1/eBUBjTacTFyD.png",
+        "pdf": "http://dev.kdoc.to:5001/1/eBUBjTacTFyD.pdf"
+      },
+      "qrcode": {
+        "html": "http://dev.kdoc.to:5001/1/eBUBjTacTFyD/qrcode",
+        "png": "http://dev.kdoc.to:5001/1/eBUBjTacTFyD/qrcode.png",
+        "pdf": "http://dev.kdoc.to:5001/1/eBUBjTacTFyD/qrcode.pdf"
+      }
+    },
+    "paid_amount": null,
+    "paid_at": null,
+    "end_to_end_id": null,
+    "beneficiary": {},
+    "custom_data": null,
+    "ignore_whatsapp": false,
+    "interest": {
+      "type": null,
+      "amount": null,
+      "percentage": null
+    },
+    "discounts": {
+      "type": null,
+      "discount_first": {
+        "amount": null,
+        "percentage": null,
+        "days": null
+      },
+      "discount_second": {
+        "amount": null,
+        "percentage": null,
+        "days": null
+      },
+      "discount_third": {
+        "amount": null,
+        "percentage": null,
+        "days": null
+      }
+    },
+    "reduction": {
+      "type": "none",
+      "amount": null,
+      "percentage": null
+    },
+    "fine": {
+      "type": null,
+      "amount": null,
+      "percentage": null
+    },
+    "created_via_api": true,
+    "financial_provider_external_id": null,
+    "tags": [
+      "tag1",
+      "tag2",
+      "tag3"
+    ],
+    "tag_list": "tag1,tag2,tag3",
+    "revoke_days": null
+  }
+}

@@ -35,7 +35,7 @@ RSpec.describe Kobana::Validators::Base do
 
         context "when type is specified" do
           it "raises error when type doesn't match" do
-            params = { state: 01 }
+            params = { state: 0o1 }
             validator = Kobana::Validators::TypeTestValidator.new(params:)
 
             expect { validator.validate! }.to raise_error(
@@ -73,7 +73,7 @@ RSpec.describe Kobana::Validators::Base do
             params = { state: "SP" }
             validator = Kobana::Validators::TestValidator.new(params:)
 
-            expect { validator.validate! }.to_not raise_error
+            expect { validator.validate! }.not_to raise_error
           end
         end
 
@@ -102,7 +102,7 @@ RSpec.describe Kobana::Validators::Base do
 
           context "when allowed_values is specified" do
             it "raises error when value isn't included" do
-              params = { state: "SP", ddd: 01 }
+              params = { state: "SP", ddd: 0o1 }
               validator = Kobana::Validators::AllowedValuesTestValidator.new(params:)
 
               expect { validator.validate! }.to raise_error(

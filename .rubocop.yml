@@ -12,7 +12,7 @@ Style/StringLiteralsInInterpolation:
   EnforcedStyle: double_quotes
 
 AllCops:
-  TargetRubyVersion: 3.0
+  TargetRubyVersion: 3.1
   NewCops: enable
   Exclude:
     - 'vendor/**/*'
@@ -42,7 +42,6 @@ Metrics/ClassLength:
 Metrics/ModuleLength:
   Max: 150
 
-# Layout
 Layout/LineLength:
   Max: 120
   Exclude:
@@ -52,13 +51,13 @@ Layout/MultilineMethodCallIndentation:
   EnforcedStyle: indented
 
 RSpec/ExampleLength:
-  Max: 15
+  Max: 30
 
 RSpec/MultipleExpectations:
-  Max: 3
+  Max: 10
 
 RSpec/NestedGroups:
-  Max: 5
+  Max: 10
 
 RSpec/DescribeClass:
   Enabled: true
@@ -66,7 +65,6 @@ RSpec/DescribeClass:
 RSpec/MultipleMemoizedHelpers:
   Enabled: false
 
-# Performance
 Performance/RegexpMatch:
   Enabled: true
 

@@ -7,7 +7,7 @@ RSpec.describe Kobana::Validators::CreatePixChargeValidator do
     it "successfully validates params" do
       params = { amount: 199.99, pix_account_uid: "uid-123", expire_at: "2000-12-31T24:59:59Z" }
       validator = described_class.new(params:)
-  
+
       result = validator.validate!
       expect(result).to eq(params)
     end
@@ -64,7 +64,7 @@ RSpec.describe Kobana::Validators::CreatePixChargeValidator do
     context "when validating pix_account_uid" do
       context "when present" do
         it "raises error when is not a String" do
-          params = { amount: 199.99, pix_account_uid: 123123123, expire_at: "2000-12-31T24:59:59Z" }
+          params = { amount: 199.99, pix_account_uid: 123_123_123, expire_at: "2000-12-31T24:59:59Z" }
           validator = described_class.new(params:)
 
           expect { validator.validate! }.to raise_error(
@@ -95,7 +95,7 @@ RSpec.describe Kobana::Validators::CreatePixChargeValidator do
     context "when validating expire_at" do
       context "when present" do
         it "raises error when is not a String" do
-          params = { amount: 199, pix_account_uid: "uid-123", expire_at: 31121999 }
+          params = { amount: 199, pix_account_uid: "uid-123", expire_at: 31_121_999 }
           validator = described_class.new(params:)
 
           expect { validator.validate! }.to raise_error(

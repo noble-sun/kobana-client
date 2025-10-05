@@ -3,8 +3,6 @@
 require_relative "base"
 require_relative "validators/create_pix_charge_validator"
 
-require "bigdecimal"
-
 module Kobana
   ##
   # Client oficial para integração com a API da Kobana.
@@ -42,10 +40,6 @@ module Kobana
   #   )
   #
   class Client < Base
-    def initialize(api_key:, base_url:)
-      super(api_key:, base_url:)
-    end
-
     ##
     # Cria uma cobrança Pix.
     #

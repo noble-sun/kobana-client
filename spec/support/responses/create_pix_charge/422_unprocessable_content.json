@@ -1,0 +1,10 @@
+{
+  "status": 422,
+  "errors": [
+    {
+      "code": "validation_error",
+      "param": "amount",
+      "detail": "Quantia não pode ficar em branco"
+    } 
+  ]
+}

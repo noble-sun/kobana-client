@@ -18,7 +18,18 @@ module Kobana
   #
   # === Exemplo de uso
   #
-  #   client = Kobana::Base.new(api_key: "API_KEY", base_url: "https://api.kobana.com.br/v2")
+  #   client = Kobana::Base.new(api_key: "API_KEY")
+  #   response = client.request(
+  #     method: :post,
+  #     path: "/charge/pix",
+  #     body: { amount: 1000, pix_account_uid: "abc123", expire_at: "2025-10-10T15:30:00Z" }
+  #   )
+  #
+  #   # response => { amount: 1000, pix_account_uid: "abc123", expire_at: "...", ... }
+  #
+  # === Exemplo de uso 2
+  #
+  #   client = Kobana::Base.new(api_key: "API_KEY", base_url: "https://api-sandbox.kobana.com.br/v2")
   #   response = client.request(
   #     method: :post,
   #     path: "/charge/pix",
@@ -28,10 +39,11 @@ module Kobana
   #   # response => { amount: 1000, pix_account_uid: "abc123", expire_at: "...", ... }
   #
   class Base
+    BASE_URL = "https://api-sandbox.kobana.com.br/v2"
     ##
-    # @param api_key [String] Token de autenticação (Bearer) da API.
+    # @param api_key [String] Token de autenticação (Bearer) da API.base_url
     # @param base_url [String] URL base da API (ex: https://api-sandbox.kobana.com.br/v2).
-    def initialize(api_key:, base_url:)
+    def initialize(api_key:, base_url: BASE_URL)
       @api_key  = api_key
       @base_url = base_url
     end
@@ -67,7 +79,12 @@ module Kobana
     # @return [Hash] Resposta parseada em Hash (simbolizado).
     # @return [Hash] Estrutura de erro se a resposta não for JSON válido.
     def parse_response(response)
-      JSON.parse(response.body, symbolize_names: true)
+      parsed_body = response.body ? JSON.parse(response.body, symbolize_names: true) : {}
+
+      case response.code.to_i
+      when 200..299 then { status: response.code, body: parsed_body[:data] }
+      else { status: response.code, errors: parsed_body[:errors] }
+      end
     rescue JSON::ParserError
       { error: "Invalid JSON response", status: response.code, body: response.body }
     end
@@ -82,6 +99,7 @@ module Kobana
       when "get"    then Net::HTTP::Get
       when "post"   then Net::HTTP::Post
       when "put"    then Net::HTTP::Put
+      when "patch" then Net::HTTP::Patch
       when "delete" then Net::HTTP::Delete
       else
         raise ArgumentError, "Unsupported HTTP method: #{method}"
