@@ -1,38 +1,130 @@
-# Kobana::Client
+# Kobana Client
 
-TODO: Delete this and the text below, and describe your gem
-
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/kobana/client`. To experiment with that code, run `bin/console` for an interactive prompt.
+Ruby client library for integrating with the [Kobana API](https://developers.kobana.com.br/).
 
 ## Installation
 
-TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG` with your gem name right after releasing it to RubyGems.org. Please do not do it earlier due to security reasons. Alternatively, replace this section with instructions to install your gem from git if you don't plan to release to RubyGems.org.
+Add this line to your application's Gemfile:
 
-Install the gem and add to the application's Gemfile by executing:
-
-```bash
-bundle add UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+```ruby
+gem 'kobana-client'
 ```
 
-If bundler is not being used to manage dependencies, install the gem by executing:
+And then execute:
 
 ```bash
-gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+bundle install
 ```
 
-## Usage
+Or install it yourself as:
 
-TODO: Write usage instructions here
+```bash
+gem install kobana-client
+```
+
+## Requirements
+
+- Ruby >= 3.1.0
+- An active Kobana account with API access
+- A valid API token from your Kobana dashboard
+
+## Getting Started
+
+### Configuration
+
+First, obtain your API key from the Kobana dashboard. The API key is different for each environment (sandbox/production).
+
+### Basic Usage
+
+By default this gem uses the sandbox url https://api-sandbox.kobana.com.br/v2 to build the requests.
+You can change that by passing `base_url` when instantiating the client.
+```ruby
+require 'kobana'
+
+client = Kobana::Client.new(
+    api_key: 'your_api_key_here',
+    base_url: 'https://api.kobana.com.br/v2'
+)
+```
+
+```ruby
+require 'kobana'
+
+client = Kobana::Client.new(api_key: 'your_api_key_here')
+
+# Create a Pix charge
+response = client.create_pix_charge(
+  amount: 199.88,
+  pix_account_uid: 'your_pix_account_uid',
+  expire_at: '2025-12-31T23:59:59Z'
+)
+
+# Check the response
+if response[:status] == "201"
+  pix_data = response[:body]
+  puts ": #{pix_data[:create_at]}"
+else
+  puts "Error: #{response[:errors]}"
+end
+```
+
+## Usage Examples
+
+### Creating a Pix Charge with Optional Parameters
+
+```ruby
+response = client.create_pix_charge(
+  amount: 150.50,
+  pix_account_uid: 'abc123',
+  expire_at: '2025-12-31T23:59:59Z',
+  options: {
+    message: 'Payment for order #1234',
+    payer: {
+        document_num: "111.321.322-09",
+        name: "João da Silva",
+        email: "joao@email.com"
+    }
+  }
+)
+```
+
+## Environment URLs
+
+| Environment | Base URL |
+|-------------|----------|
+| Sandbox     | `https://api-sandbox.kobana.com.br/v2` |
+| Production  | `https://api.kobana.com.br/v2` |
 
 ## Development
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+After checking out the repo, run `bin/setup` to install dependencies. Then, run `bundle exec rspec` to run the tests.
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+### Running Tests
 
-## Contributing
+```bash
+bundle install
+bundle exec rspec
+```
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/kobana-client.
+### Code Quality
+
+```bash
+bundle exec rubocop
+```
+
+## Resources
+
+- [Kobana API Documentation](https://developers.kobana.com.br/)
+- [Pix Charge Endpoint Reference](https://developers.kobana.com.br/v2.0/reference/post_v2-charge-pix)
+- [Support](https://support.kobana.com.br/)
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for details.
+
+## Support
+
+- Open an issue on [GitHub](https://github.com/noble-sun/kobana-client/issues)
 
 ## License
 

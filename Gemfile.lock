@@ -112,18 +112,17 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  bigdecimal
   irb
   kobana-client!
-  pry
-  pry-byebug
+  pry (~> 0.14)
+  pry-byebug (~> 3.10)
   rake (~> 13.0)
   rspec (~> 3.0)
   rubocop (~> 1.21)
-  rubocop-performance
-  rubocop-rspec
-  simplecov
-  webmock
+  rubocop-performance (~> 1.19)
+  rubocop-rspec (~> 3.7)
+  simplecov (~> 0.22)
+  webmock (~> 3.19)
 
 BUNDLED WITH
    2.6.9

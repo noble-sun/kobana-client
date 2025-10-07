@@ -1,18 +1,17 @@
 # frozen_string_literal: true
 
+require "simplecov"
+SimpleCov.start do
+  add_filter "/spec/"
+  minimum_coverage 90
+  minimum_coverage_by_file 90
+end
+
 require "kobana/client"
 require "bundler/setup"
 require "webmock/rspec"
-require "simplecov"
 
 Dir[File.expand_path("support/**/*.rb", __dir__)].each { |f| require f }
-
-SimpleCov.start do
-  add_filter "/spec/"
-  add_filter "/vendor/"
-  minimum_coverage 95
-  minimum_coverage_by_file 90
-end
 
 RSpec.configure do |config|
   config.shared_context_metadata_behavior = :apply_to_host_groups

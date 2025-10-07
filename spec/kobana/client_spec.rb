@@ -39,8 +39,8 @@ RSpec.describe Kobana::Client do
         client = described_class.new(api_key:, base_url:)
         amount = 199.88
         pix_account_uid = "abc123"
-        # expire_at = DateTime.now + 1
         expire_at = DateTime.now + 1
+
         response_body = JSON.parse(
           File.read("spec/support/responses/create_pix_charge/201_created.json")
         ).to_json
